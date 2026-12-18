@@ -1,0 +1,9 @@
+# Basic experiment configuration (keep unchanged)
+policy_name: tp_mnv
+task_name: null
+task_config: null
+ckpt_setting: null
+seed: null
+instruction_type: unseen
+# MINERVA：pretrained_model 目录（评测时由 --overrides 传入）
+mnv_ckpt: null

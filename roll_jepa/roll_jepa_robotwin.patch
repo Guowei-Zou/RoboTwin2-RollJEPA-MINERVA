@@ -1,0 +1,23 @@
+--- a/dataloader/libero_dataset.py
++++ b/dataloader/libero_dataset.py
+@@ -189,6 +189,9 @@
+ 
+ 
+ def create_jepa_dataset(config):
++    if config.dataset.get("type", "libero") == "robotwin":
++        from dataloader.robotwin_dataset import create_robotwin_dataset
++        return create_robotwin_dataset(config)
+     return LiberoJointJEPAProprioDataset(
+         dataset_dirs=config.dataset.dataset_dirs,
+         task_suites=list(config.dataset.task_suites),
+--- a/models/policy.py
++++ b/models/policy.py
+@@ -18,7 +18,7 @@
+         if not isinstance(self.use_proprio, bool):
+             raise ValueError("model.use_proprio must be a YAML boolean (true or false)")
+         self.state_dim = config.common.state_dim if self.use_proprio else 0
+-        if self.use_proprio and self.state_dim != 7:
++        if self.use_proprio and self.state_dim != 7 and config.dataset.get("type", "libero") != "robotwin":
+             raise ValueError("This policy expects a 7D EEF pose (position and quaternion)")
+         self.camera_names = tuple(config.dataset.camera_names)
+         self.num_cameras = len(self.camera_names)

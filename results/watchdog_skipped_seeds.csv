@@ -1,0 +1,21 @@
+model,task,episodes_evaluated,skipped_seeds
+MINERVA-0.5M-L1,move_stapler_pad,20,100002 100008 100013
+MINERVA-0.5M-L1,place_fan,20,100009
+MINERVA-0.5M-L1,place_mouse_pad,20,100008
+MINERVA-10M-flow,grab_roller,20,100003 100004 100006 100009 100010 100012 100025 100028 100029
+MINERVA-10M-flow,move_stapler_pad,20,100008 100013
+MINERVA-10M-flow,place_bread_skillet,20,
+MINERVA-10M-flow,place_dual_shoes,20,100021
+MINERVA-10M-flow,place_fan,20,100009
+MINERVA-10M-flow,place_mouse_pad,20,100008
+MINERVA-1M-flow,move_stapler_pad,20,100002 100008 100013
+MINERVA-1M-flow,place_fan,20,100009
+MINERVA-1M-flow,place_mouse_pad,20,100008
+RollJEPA-cam3-u20,move_stapler_pad,20,100002 100008 100013
+RollJEPA-cam3-u20,place_fan,20,
+RollJEPA-cam3-u20,place_mouse_pad,20,100008
+RollJEPA-cam3-u30,move_stapler_pad,20,100006 100008 100013
+RollJEPA-cam3-u30,place_fan,20,100009
+RollJEPA-head-u30,move_stapler_pad,20,100002 100006 100008 100013
+RollJEPA-head-u30,place_fan,20,100009
+RollJEPA-head-u30,place_mouse_pad,20,100008

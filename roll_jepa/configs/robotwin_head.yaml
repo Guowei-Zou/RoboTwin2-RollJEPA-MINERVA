@@ -1,0 +1,125 @@
+common:
+  action_dim: 14
+  state_dim: 14
+  action_chunk_size: 16
+dataset:
+  type: robotwin
+  task_suites:
+  - robotwin2_clean50
+  root: ${oc.env:ROBOTWIN_DATA}
+  task_names:
+  - adjust_bottle
+  - beat_block_hammer
+  - blocks_ranking_rgb
+  - blocks_ranking_size
+  - click_alarmclock
+  - click_bell
+  - dump_bin_bigbin
+  - grab_roller
+  - handover_block
+  - handover_mic
+  - hanging_mug
+  - lift_pot
+  - move_can_pot
+  - move_pillbottle_pad
+  - move_playingcard_away
+  - move_stapler_pad
+  - open_laptop
+  - open_microwave
+  - pick_diverse_bottles
+  - pick_dual_bottles
+  - place_a2b_left
+  - place_a2b_right
+  - place_bread_basket
+  - place_bread_skillet
+  - place_burger_fries
+  - place_can_basket
+  - place_cans_plasticbox
+  - place_container_plate
+  - place_dual_shoes
+  - place_empty_cup
+  - place_fan
+  - place_mouse_pad
+  - place_object_basket
+  - place_object_scale
+  - place_object_stand
+  - place_phone_stand
+  - place_shoe
+  - press_stapler
+  - put_bottles_dustbin
+  - put_object_cabinet
+  - rotate_qrcode
+  - scan_object
+  - shake_bottle
+  - shake_bottle_horizontally
+  - stack_blocks_three
+  - stack_blocks_two
+  - stack_bowls_three
+  - stack_bowls_two
+  - stamp_seal
+  - turn_switch
+  setting: aloha-agilex_clean_50
+  episodes_per_task: 50
+  camera_names:
+  - head_camera
+  image_size:
+  - 224
+  - 224
+  norm_stats_path: ${oc.env:WORK_DIR}/robotwin_stats_joint14.json
+  index_cache: ${oc.env:WORK_DIR}/robotwin_index.json
+model:
+  use_proprio: true
+  vision_encoder:
+    type: resnet18
+    pretrained: true
+    unfreeze_epoch: 30
+  adapter:
+    query_num: 1
+    depth: 3
+    num_heads: 8
+  embed_dim: 384
+  vision_dropout: 0.0
+  action_dropout: 0.08
+  future_feature_dropout: 0.0
+  action_mlp:
+    hidden_dims:
+    - 1024
+    - 1024
+    - 1024
+  future_feature_bptt:
+    steps: 4
+    action_chunk_size: 4
+  future_feature_mlp:
+    hidden_dims:
+    - 1024
+    - 1024
+    - 1024
+training:
+  batch_size: 192
+  epochs: 45
+  save_interval_epoch: 4
+  warmup_steps: 1000
+  vision_learning_rate: 0.0001
+  action_learning_rate: 0.0001
+  future_feature_learning_rate: 0.0001
+  lr_min: 4.0e-05
+  weight_decay: 0.01
+  betas:
+  - 0.9
+  - 0.99
+  grad_clip_norm: 1.0
+  action_loss: l1
+  future_feature_loss: mse
+  lambda_next_action: 1.0
+  lambda_future_feature: 1.0
+  use_action_mask: true
+inference:
+  render_resolution: 224
+  action_execution_horizon: 9
+  binarize_gripper: false
+system:
+  num_workers: 16
+  persistent_workers: true
+  prefetch_factor: 4
+  hdf5_cache_size: 8
+  pin_memory: true

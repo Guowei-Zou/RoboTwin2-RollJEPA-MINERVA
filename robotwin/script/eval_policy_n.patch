@@ -1,0 +1,11 @@
+--- a/script/eval_policy.py
++++ b/script/eval_policy_n.py
+@@ -159,7 +159,7 @@
+ 
+     st_seed = 100000 * (1 + seed)
+     suc_nums = []
+-    test_num = 100
++    test_num = int(usr_args.get("test_num", 100))  # tp_1215：试跑时可少跑几回合，默认仍是官方的 100
+     topk = 1
+ 
+     model = get_model(usr_args)
