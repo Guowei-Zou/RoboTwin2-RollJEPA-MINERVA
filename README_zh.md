@@ -1,6 +1,6 @@
 # Roll-JEPA 与 MINERVA 在 RoboTwin 2.0 上的结果
 
-[English](README.md) · [Hugging Face 上的检查点和日志](https://huggingface.co/Guowei-Zou/RoboTwin2-RollJEPA-MINERVA)
+[English](README.md) · [Hugging Face 上的检查点、日志和评测视频](https://huggingface.co/Guowei-Zou/RoboTwin2-RollJEPA-MINERVA)
 
 [Roll-JEPA](https://github.com/teee000/Roll-JEPA) 和 [MINERVA](https://github.com/k1000dai/MINERVA) 是两个以任务编号为条件的小型视觉运动策略，作者报告在 LIBERO 上平均成功率约 96%～97%。我们把它们搬到 50 个任务的双臂基准 [RoboTwin 2.0](https://github.com/RoboTwin-Platform/RoboTwin) 上训练和评测，公开适配代码、检查点、日志和逐任务结果，供大家讨论。
 

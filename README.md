@@ -1,6 +1,6 @@
 # Roll-JEPA and MINERVA on RoboTwin 2.0
 
-[中文说明](README_zh.md) · [Checkpoints and logs on Hugging Face](https://huggingface.co/Guowei-Zou/RoboTwin2-RollJEPA-MINERVA)
+[中文说明](README_zh.md) · [Checkpoints, logs and evaluation videos on Hugging Face](https://huggingface.co/Guowei-Zou/RoboTwin2-RollJEPA-MINERVA)
 
 Two small, task-ID-conditioned visuomotor policies that report about 96%–97% average success on LIBERO, [Roll-JEPA](https://github.com/teee000/Roll-JEPA) and [MINERVA](https://github.com/k1000dai/MINERVA), trained and evaluated on the 50-task bimanual [RoboTwin 2.0](https://github.com/RoboTwin-Platform/RoboTwin) benchmark. We share the adaptation code, checkpoints, logs and per-task results for discussion.
 
