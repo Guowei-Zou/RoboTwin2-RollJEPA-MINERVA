@@ -6,7 +6,7 @@ Two small, task-ID-conditioned visuomotor policies that report about 96%–97% a
 
 ## Main result
 
-RoboTwin 2.0, aloha-agilex, 50 tasks, `demo_clean` (50 official demonstrations per task), one multi-task policy per model, one training seed, **20 evaluation episodes per task** (the official protocol uses 100).
+RoboTwin 2.0, aloha-agilex, 50 tasks, `demo_clean` (50 official demonstrations per task, **2,500 in total**), one multi-task policy per model, one training seed, **20 evaluation episodes per task** (the official protocol uses 100).
 
 | Model | Params | LIBERO avg (reported by the authors) | **RoboTwin 2.0 avg (ours, 50 tasks × 20 episodes)** |
 |---|---:|---:|---:|
@@ -20,6 +20,22 @@ RoboTwin 2.0, aloha-agilex, 50 tasks, `demo_clean` (50 official demonstrations p
 Params are inference parameters; Roll-JEPA checkpoints also hold the training-only future predictor (23.3M / 25.7M in total). LIBERO numbers come from the upstream repositories (`exp_small_libero/results_*.tsv` of MINERVA, README of Roll-JEPA). They are on a different benchmark and are listed only for context, not as a direct comparison.
 
 Per-task numbers: [`results/per_task_success_rate.csv`](results/per_task_success_rate.csv) (also expanded below).
+
+### How this differs from the official Roll-JEPA RoboTwin numbers
+
+Roll-JEPA reports RoboTwin 2.0 results on its [`benchmarks/robotwin`](https://github.com/teee000/Roll-JEPA/blob/HEAD/benchmarks/robotwin/README.md) page. **Those numbers and ours are not the same protocol and must not be compared directly.**
+
+| | Official Roll-JEPA page | This repository |
+|---|---|---|
+| Training data | 50 clean + 500 randomized demos per task, **27,500 total** | 50 clean demos per task, **2,500 total** (11× fewer) |
+| Training distribution | clean + randomized | clean only |
+| Evaluation scenes | clean | clean |
+| Protocol name | CR2C | C2C |
+| Episodes per task | not stated on the page | 20 (official protocol: 100) |
+| Success | 86.3% | 27.3% (our best Roll-JEPA run) |
+| Code and weights | page states "Code release planned", not yet public | fully public here and on Hugging Face |
+
+The two sides differ in both the amount and the distribution of training data, so the gap between 86.3% and 27.3% **says nothing about the merits of either method**. This repository reports a single protocol: trained on official clean demos only, evaluated on clean scenes.
 
 ## What we changed relative to the original recipes
 

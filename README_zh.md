@@ -6,7 +6,7 @@
 
 ## 主要结果
 
-RoboTwin 2.0，aloha-agilex 双臂，50 个任务，`demo_clean`（每任务 50 条官方示范）。每个模型是一个 50 任务共用的策略，1 个训练种子，**每任务评测 20 回合**（官方协议是 100 回合）。
+RoboTwin 2.0，aloha-agilex 双臂，50 个任务，`demo_clean`（每任务 50 条官方示范，**共 2,500 条**）。每个模型是一个 50 任务共用的策略，1 个训练种子，**每任务评测 20 回合**（官方协议是 100 回合）。
 
 | 模型 | 推理参数量 | LIBERO 平均（作者报告） | **RoboTwin 2.0 平均（我们测，50 任务 × 20 回合）** |
 |---|---:|---:|---:|
@@ -20,6 +20,22 @@ RoboTwin 2.0，aloha-agilex 双臂，50 个任务，`demo_clean`（每任务 50 
 Roll-JEPA 检查点里另含只在训练时用的未来预测器（合计 23.3M / 25.7M）。LIBERO 数字取自两个上游仓库（MINERVA 的 `exp_small_libero/results_*.tsv`，Roll-JEPA 的 README），是另一个基准上的成绩，只作背景参考，不能和右列直接比。
 
 逐任务成功率见 [`results/per_task_success_rate.csv`](results/per_task_success_rate.csv)，文末也有展开表。
+
+### 和 Roll-JEPA 官方 RoboTwin 结果的口径差异
+
+Roll-JEPA 在 [`benchmarks/robotwin`](https://github.com/teee000/Roll-JEPA/blob/HEAD/benchmarks/robotwin/README.md) 报告了 RoboTwin 2.0 上的成绩。**那组数和本仓库不是同一个口径，不能直接比较。**
+
+| | Roll-JEPA 官方页面 | 本仓库 |
+|---|---|---|
+| 训练数据 | 每任务 50 条 clean + 500 条 randomized，共 **27,500 条** | 每任务 50 条 clean，共 **2,500 条**（少 11 倍） |
+| 训练分布 | clean + randomized 混合 | 只有 clean |
+| 评测场景 | clean | clean |
+| 协议代号 | CR2C | C2C |
+| 每任务评测回合 | 页面未写明 | 20 回合（官方协议 100 回合） |
+| 成功率 | 86.3% | 27.3%（Roll-JEPA 最好的一版） |
+| 代码与权重 | 页面标注 "Code release planned"，尚未公开 | 本仓库与 Hugging Face 全部公开 |
+
+两边的训练数据量和训练分布都不同，所以 86.3% 与 27.3% 之间的差距**不能用来判断任何一方的方法优劣**。本仓库只报告「仅用官方 clean 数据训练、clean 场景评测」这一个口径下的结果。
 
 ## 和原配方相比改了什么
 
